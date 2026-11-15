@@ -27,3 +27,4 @@ A clean exit with zero output and exit code `0` confirms the mathematical validi
 * **$R(3, 3, 5) \ge 45$** — граф-свидетель на 44 вершинах без одноцветных клик $K_3, K_3, K_5$ (`proofs/Verify335_N44.lean`).
 
 **Автор:** Иван Антипов (Ivan Antsipau), независимый исследователь, Лида, Беларусь.
+[![DOI](https://zenodo.org)](https://doi.org/10.5281/zenodo.24254848
