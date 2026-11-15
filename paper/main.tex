@@ -1,0 +1,56 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{definition}{Definition}
+
+\title{\textbf{Standalone Formal Verification of Multicolor Ramsey Lower Bounds $R(3,3,4) \ge 30$ and $R(3,3,5) \ge 45$ in Lean 4}}
+\author{Ivan Antsipau\\
+\small Independent Researcher, Lida, Belarus}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present standalone, machine-checked formal certificates in the Lean 4 theorem prover (\texttt{v4.35.0}) establishing constructive lower bounds for two classical three-color Ramsey numbers: $R(3,3,4) \ge 30$ and $R(3,3,5) \ge 45$. Explicit symmetric edge-coloring witnesses on $N = 29$ and $N = 44$ vertices are encoded directly into self-contained Lean 4 modules and validated via kernel-level native reduction (\texttt{native\_decide}), eliminating reliance on unverified external scripts.
+\end{abstract}
+
+\section{Introduction}
+For positive integers $r_1, r_2, \dots, r_k$, the multicolor Ramsey number $R(r_1, r_2, \dots, r_k)$ denotes the smallest integer $N$ such that every $k$-coloring of the edges of the complete graph $K_N$ contains a monochromatic clique $K_{r_i}$ in color $i$ for at least one $i \in \{1, \dots, k\}$. Establishing a constructive lower bound $R(r_1, \dots, r_k) \ge N + 1$ requires exhibiting an explicit witness coloring of $K_N$ free of all forbidden monochromatic cliques.
+
+\section{Formalized Main Results}
+Let $\chi : \text{Fin } N \times \text{Fin } N \to \{-1, 0, 1, 2\}$ denote a symmetric adjacency color matrix where $\chi(u,u) = -1$ and $\chi(u,v) = \chi(v,u) \in \{0, 1, 2\}$ for $u \neq v$.
+
+\begin{theorem}[Lower Bound for $R(3,3,4)$]
+There exists a valid symmetric 3-coloring of the complete graph $K_{29}$ containing no monochromatic $K_3$ in color $0$, no monochromatic $K_3$ in color $1$, and no monochromatic $K_4$ in color $2$. Consequently, $R(3,3,4) \ge 30$.
+\end{theorem}
+
+\begin{theorem}[Lower Bound for $R(3,3,5)$]
+There exists a valid symmetric 3-coloring of the complete graph $K_{44}$ containing no monochromatic $K_3$ in color $0$, no monochromatic $K_3$ in color $1$, and no monochromatic $K_5$ in color $2$. Consequently, $R(3,3,5) \ge 45$.
+\end{theorem}
+
+\section{Summary of Verified Witnesses}
+Both witness matrices admit block-circulant decompositions over cyclic groups, enabling compact representation and deterministic verification in Lean 4.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Ramsey Number} & \textbf{Bound Proven} & \textbf{Vertices ($N$)} & \textbf{Structure} & \textbf{Lean 4 Module} \\
+\midrule
+$R(3,3,4)$ & $\ge 30$ & $29$ & $4 \times 7 + 1$ ($\mathbb{Z}_7$) & \texttt{Verify334\_N29.lean} \\
+$R(3,3,5)$ & $\ge 45$ & $44$ & $4 \times 11$ ($\mathbb{Z}_{11}$) & \texttt{Verify335\_N44.lean} \\
+\bottomrule
+\end{tabular}
+\caption{Summary of formal verification certificates checked in Lean 4 (\texttt{v4.35.0}).}
+\end{table}
+
+\section{Reproducibility}
+Each Lean module defines explicit decidable predicates \texttt{isValidColoring} and \texttt{hasMonoClique} over finite vertex ranges \texttt{List.finRange N}. Both theorems are discharged strictly by \texttt{native\_decide} with zero external library imports.
+
+\end{document}
