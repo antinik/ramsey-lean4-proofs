@@ -28,3 +28,7 @@ A clean exit with zero output and exit code `0` confirms the mathematical validi
 
 **Автор:** Иван Антипов (Ivan Antsipau), независимый исследователь, Лида, Беларусь.
 [![DOI](https://zenodo.org)](https://doi.org/10.5281/zenodo.24254848
+
+## Public Goods Funding & Verification
+- **Giveth Verified Page:** https://giveth.io/project/ramsey-lean4-proofs-multicolor-ramsey-bounds
+- **Drips Protocol:** Configured via `FUNDING.json`
